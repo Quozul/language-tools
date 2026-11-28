@@ -19,13 +19,16 @@ export const LANGUAGES: Language[] = [
     name: "Chinese (Simplified)",
     native: "简体中文",
     code: "zh",
-    promptNames: { translategemma: "Chinese" },
+    promptNames: { translategemma: "Chinese", "hy-mt3": "Chinese" },
   },
   {
     name: "Chinese (Traditional)",
     native: "繁體中文",
     code: "zh-Hant",
-    promptNames: { translategemma: "Chinese" },
+    promptNames: {
+      translategemma: "Chinese",
+      "hy-mt3": "Traditional Chinese",
+    },
   },
   { name: "Croatian", native: "Hrvatski", code: "hr" },
   { name: "Czech", native: "Čeština", code: "cs" },

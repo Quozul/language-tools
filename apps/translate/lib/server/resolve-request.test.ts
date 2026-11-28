@@ -20,7 +20,7 @@ function request(
 describe("resolveRequest", () => {
   it("normalizes text and falls back to an auto-detect family for detection", () => {
     const resolved = resolveRequest(request({ source: "detect" }));
-    expect(resolved.family.id).toBe("hy-mt2");
+    expect(resolved.family.id).toBe("hy-mt3");
     expect(resolved.source).toBeNull();
   });
 
@@ -32,7 +32,7 @@ describe("resolveRequest", () => {
 
   it("falls back to an auto-detect family for an unsupported detected code", () => {
     const resolved = resolveRequest(request({ source: "detect" }), "xx");
-    expect(resolved.family.id).toBe("hy-mt2");
+    expect(resolved.family.id).toBe("hy-mt3");
     expect(resolved.source).toBeNull();
   });
 
@@ -111,7 +111,7 @@ describe("resolveRequest", () => {
   it("reports an unsupported pair when no family can serve", () => {
     let caught: unknown;
     try {
-      resolveRequest(request({ source: "detect", target: "bg" }));
+      resolveRequest(request({ source: "yue", target: "uk" }));
     } catch (error) {
       caught = error;
     }
@@ -141,10 +141,32 @@ describe("buildPrompt", () => {
   });
 
   it("uses the auto-detect template for auto-detecting families", () => {
-    const sanitized = resolveRequest(request({ source: "detect" }));
+    const sanitized = resolveRequest(
+      request({ family: "hy-mt2", source: "detect" }),
+    );
     const prompt = buildPrompt(sanitized);
     expect(prompt).toContain("Translate the following text into French");
     expect(prompt).toContain("hello world");
+  });
+
+  it("uses the Hy-MT3 template with the card's wording and no trailing newline", () => {
+    const sanitized = resolveRequest(
+      request({ family: "hy-mt3", source: "detect" }),
+    );
+    expect(buildPrompt(sanitized)).toBe(
+      "Translate the following text into French. Note that you should only output the translated result without any additional explanation:\n\nhello world",
+    );
+  });
+
+  it("uses the card's Chinese names for Hy-MT3", () => {
+    const simplified = resolveRequest(
+      request({ family: "hy-mt3", source: "detect", target: "zh" }),
+    );
+    expect(buildPrompt(simplified)).toContain("into Chinese.");
+    const traditional = resolveRequest(
+      request({ family: "hy-mt3", source: "detect", target: "zh-Hant" }),
+    );
+    expect(buildPrompt(traditional)).toContain("into Traditional Chinese.");
   });
 
   it("names both languages with their codes for TranslateGemma", () => {

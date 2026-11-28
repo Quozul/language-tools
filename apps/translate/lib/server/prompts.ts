@@ -4,8 +4,11 @@ import type { SanitizedRequest } from "./resolve-request";
 
 export type PromptBuilder = (sanitized: SanitizedRequest) => string;
 
-const buildAutoDetectPrompt: PromptBuilder = (sanitized) =>
+const buildHyMt2Prompt: PromptBuilder = (sanitized) =>
   `Translate the following text into ${promptName(sanitized.target, sanitized.family.id)}. Note you should only output the translated result without any additional explanation:\n\n${sanitized.text}\n`;
+
+const buildHyMt3Prompt: PromptBuilder = (sanitized) =>
+  `Translate the following text into ${promptName(sanitized.target, sanitized.family.id)}. Note that you should only output the translated result without any additional explanation:\n\n${sanitized.text}`;
 
 const buildMilmmtPrompt: PromptBuilder = (sanitized) => {
   if (
@@ -16,13 +19,13 @@ const buildMilmmtPrompt: PromptBuilder = (sanitized) => {
     const targetName = promptName(sanitized.target, sanitized.family.id);
     return `Translate this from ${sourceName} to ${targetName}:\n${sourceName}: ${sanitized.text}\n${targetName}:`;
   }
-  return buildAutoDetectPrompt(sanitized);
+  return buildHyMt2Prompt(sanitized);
 };
 
 const buildTranslateGemmaPrompt: PromptBuilder = (sanitized) => {
   // TranslateGemma's own chat template names both languages and their
   // language codes in the user turn, so it has no detection mode.
-  if (sanitized.source === null) return buildAutoDetectPrompt(sanitized);
+  if (sanitized.source === null) return buildHyMt2Prompt(sanitized);
   const sourceName = promptName(sanitized.source, sanitized.family.id);
   const targetName = promptName(sanitized.target, sanitized.family.id);
   return (
@@ -38,7 +41,8 @@ const buildTranslateGemmaPrompt: PromptBuilder = (sanitized) => {
 
 const promptBuilders = {
   milmmt: buildMilmmtPrompt,
-  "hy-mt2": buildAutoDetectPrompt,
+  "hy-mt3": buildHyMt3Prompt,
+  "hy-mt2": buildHyMt2Prompt,
   translategemma: buildTranslateGemmaPrompt,
 } satisfies Record<ModelFamilyId, PromptBuilder>;
 

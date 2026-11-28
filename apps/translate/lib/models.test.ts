@@ -63,7 +63,30 @@ describe("TranslateGemma family", () => {
       "translategemma",
     );
     expect(resolveFamily("translategemma", "en", "yue")?.id).toBe("milmmt");
-    expect(resolveFamily("translategemma", null, "uk")?.id).toBe("hy-mt2");
+    expect(resolveFamily("translategemma", null, "uk")?.id).toBe("hy-mt3");
+  });
+});
+
+describe("Hy-MT3 family", () => {
+  const found = MODEL_FAMILIES.find((entry) => entry.id === "hy-mt3");
+
+  it("is an auto-detect family that precedes Hy-MT2 in fallback order", () => {
+    expect(found?.sourcePolicy).toBe("automatic");
+    expect(
+      MODEL_FAMILIES.map((entry) => entry.id).indexOf("hy-mt3"),
+    ).toBeLessThan(MODEL_FAMILIES.map((entry) => entry.id).indexOf("hy-mt2"));
+  });
+
+  it("covers every catalog language", () => {
+    const languages: readonly string[] = found?.languages ?? [];
+    const unsupported = LANGUAGES.map((language) => language.code).filter(
+      (code) => !languages.includes(code),
+    );
+    expect(unsupported).toEqual([]);
+  });
+
+  it("serves auto-detected requests before Hy-MT2", () => {
+    expect(resolveFamily("milmmt", null, "fr")?.id).toBe("hy-mt3");
   });
 });
 
@@ -71,6 +94,7 @@ describe("resolveFamily with a selected automatic family", () => {
   it("honours the selection and strips the source when the target is supported", () => {
     expect(resolveFamily("hy-mt2", "en", "fr")?.id).toBe("hy-mt2");
     expect(resolveFamily("hy-mt2", "es", "fr")?.id).toBe("hy-mt2");
+    expect(resolveFamily("hy-mt3", "en", "fr")?.id).toBe("hy-mt3");
   });
 
   it("still falls back when the target is unsupported", () => {

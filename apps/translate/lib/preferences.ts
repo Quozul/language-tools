@@ -43,9 +43,9 @@ const LEGACY_MODELS: Record<
   string,
   { family: ModelFamilyId; preset: ModelPreset }
 > = {
-  fast: { family: "hy-mt2", preset: "turbo" },
-  quality: { family: "hy-mt2", preset: "balanced" },
-  turbo: { family: "hy-mt2", preset: "quality" },
+  fast: { family: "hy-mt3", preset: "turbo" },
+  quality: { family: "hy-mt3", preset: "balanced" },
+  turbo: { family: "hy-mt3", preset: "quality" },
 };
 
 function fallbackPreferences(): Preferences {

@@ -14,6 +14,11 @@ const MODEL_IDS = {
     balanced: "local/milmmt-46-4b",
     quality: "local/milmmt-46-12b",
   },
+  "hy-mt3": {
+    turbo: "local/hy-mt3-1.8b",
+    balanced: "local/hy-mt3-7b",
+    quality: "local/hy-mt3-30b-a3b",
+  },
   "hy-mt2": {
     turbo: "local/hy-mt2-1.8b",
     balanced: "local/hy-mt2-7b",

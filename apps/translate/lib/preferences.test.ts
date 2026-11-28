@@ -39,9 +39,9 @@ describe("parseTranslationPreferences", () => {
   });
 
   it.each([
-    ["fast", "hy-mt2", "turbo"],
-    ["quality", "hy-mt2", "balanced"],
-    ["turbo", "hy-mt2", "quality"],
+    ["fast", "hy-mt3", "turbo"],
+    ["quality", "hy-mt3", "balanced"],
+    ["turbo", "hy-mt3", "quality"],
   ] as const)("migrates legacy model %s to %s/%s", (legacy, family, preset) => {
     const parsed = parseTranslationPreferences({ model: legacy });
     expect(parsed.family).toBe(family);
