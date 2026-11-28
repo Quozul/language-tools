@@ -12,7 +12,6 @@ import {
   normalizeTranslationText,
   validateTranslationInput,
 } from "@/lib/translation-text";
-import type { Transliteration } from "@qzl/ui/lib/transliteration";
 
 export type SourceLanguage = string;
 
@@ -34,7 +33,6 @@ export interface TranslationResult {
   translation: string;
   inputs: TranslatorInputs;
   attribution: TranslationAttribution | null;
-  transliteration: Transliteration | null;
 }
 
 export type PauseReason = "composition";
@@ -89,7 +87,6 @@ export type TranslatorEvent =
       translation: string;
       inputs: TranslatorInputs;
       attribution?: TranslationAttribution | null;
-      transliteration?: Transliteration | null;
       detected?: string | null;
     }
   | { type: "requestFailed"; requestId: number; error: string };
@@ -324,7 +321,6 @@ export function translatorReducer(
           translation: event.translation,
           inputs: event.inputs,
           attribution: event.attribution ?? null,
-          transliteration: event.transliteration ?? null,
         },
       };
     }

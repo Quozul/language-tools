@@ -6,7 +6,6 @@
 self-hostable translation app build for accuracy, speed and privacy with the following features:
 - uses llama.cpp self-hosted models MiLMMT, Hy-MT2 and TranslateGemma
 - language detection with fasttext and lingua-py
-- transliteration for non-latin scripts (currently only japanese), japanese even has furiganas!
 - mobile first webui
 - easy to deploy with coolify
 

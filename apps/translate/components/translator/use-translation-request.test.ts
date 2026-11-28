@@ -55,7 +55,6 @@ function metaFor(
     cached: false,
     durationMs: null,
     detected: null,
-    transliteration: null,
     ...overrides,
   };
 }
@@ -198,7 +197,6 @@ describe("translation engine request ownership", () => {
         cached: true,
         durationMs: 42,
         detected: "es",
-        transliteration: null,
       },
     ]);
   });

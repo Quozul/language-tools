@@ -9,7 +9,6 @@ WORKDIR /app
 # Install workspace deps for the target app plus its local deps (@qzl/ui).
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
 COPY apps/translate/package.json apps/translate/
-COPY apps/transliterate/package.json apps/transliterate/
 COPY packages/ui/package.json packages/ui/
 RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
   pnpm install --store-dir /var/cache/pnpm --frozen-lockfile --filter "qzl-translate..."

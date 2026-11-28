@@ -1,5 +1,6 @@
 "use client";
 
+import { useCopyFeedback } from "@qzl/ui/hooks/use-clipboard-feedback";
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { languageByCode } from "@/lib/languages";
 import {
@@ -27,7 +28,6 @@ import {
   getTranslationPresentation,
   translatorReducer,
 } from "./translator-state";
-import { useCopyFeedback } from "@qzl/ui/hooks/use-clipboard-feedback";
 import { usePreferenceStore } from "./use-translation-preferences";
 import { useTranslationRequest } from "./use-translation-request";
 
@@ -128,7 +128,6 @@ export function useTranslatorController(): {
         requestId: id,
         translation: meta.translation,
         attribution: attributionFor(meta, body.family, body.preset),
-        transliteration: meta.transliteration,
         detected: meta.detected,
         inputs: {
           text: body.text,

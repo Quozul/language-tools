@@ -4,7 +4,6 @@ import {
   type TranslationResponseBody,
   translationResponseBodySchema,
 } from "./translation-contract";
-import type { Transliteration } from "@qzl/ui/lib/transliteration";
 
 export class TranslationFailure extends Error {}
 
@@ -21,8 +20,6 @@ export interface TranslationMeta {
   durationMs: number | null;
   /** Language code the server detected for a "detect" source; null if unreported. */
   detected: string | null;
-  /** Furigana/romaji tokens when the target language supports them. */
-  transliteration: Transliteration | null;
 }
 
 function toFiniteDuration(value: number | undefined): number | null {
@@ -49,7 +46,6 @@ export function toTranslationMeta(
       typeof data.detected === "string" && data.detected !== ""
         ? data.detected
         : null,
-    transliteration: data.transliteration ?? null,
   };
 }
 

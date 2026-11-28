@@ -473,7 +473,6 @@ describe("presentation selector", () => {
     translation: "bonjour",
     inputs: BASE_INPUTS,
     attribution: null,
-    transliteration: null,
   };
   const attributed = (
     attribution: TranslationResult["attribution"],

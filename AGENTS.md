@@ -1,14 +1,12 @@
 # AGENTS.md
 
-Language Tools is a small monorepo of self-hostable language utilities: a translation app and a transliteration app (currently Japanese, with furigana), backed by local/self-hosted models and services.
+Language Tools is a small monorepo of self-hostable language utilities: a translation app, backed by local/self-hosted models and services.
 
 ## Layout
 
 - `apps/translate` — translation web app (Next.js). Talks to self-hosted LLM translation models (llama.cpp) and the language detection service.
-- `apps/transliterate` — transliteration web app (Next.js). Talks to the transliterate service.
 - `packages/ui` — shared UI package (`@qzl/ui`): shadcn-style components, hooks and lib helpers used by both apps.
 - `services/language-detection` — Python service for language detection.
-- `services/transliterate` — Python service for transliteration.
 
 ## Tech stack (rough)
 

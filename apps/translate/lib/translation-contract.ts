@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { languageByCode } from "@/lib/languages";
-import { transliterationSchema } from "@qzl/ui/lib/transliteration";
 import {
   DEFAULT_FAMILY,
   DEFAULT_PRESET,
@@ -55,12 +54,6 @@ export const translationResponseBodySchema = z.object({
    * lax: bogus metadata must never invalidate an otherwise good translation.
    */
   durationMs: z.number().optional(),
-  /**
-   * Furigana/romaji tokens when the target language is supported by the
-   * transliteration service. Equally lax: a malformed bonus never voids the
-   * translation itself.
-   */
-  transliteration: transliterationSchema.optional().catch(undefined),
 });
 
 export type TranslationRequestBody = z.infer<

@@ -1,14 +1,13 @@
 "use client";
 
-import { CopyIcon } from "lucide-react";
 import { Button } from "@qzl/ui/components/button";
+import { useCopyFeedback } from "@qzl/ui/hooks/use-clipboard-feedback";
+import { CopyIcon } from "lucide-react";
 import { languageByCode } from "@/lib/languages";
 import {
   useTranslatorActions,
   useTranslatorSession,
 } from "./translator-context";
-import { TransliteratedText } from "@qzl/ui/components/transliterated-text";
-import { useCopyFeedback } from "@qzl/ui/hooks/use-clipboard-feedback";
 
 export function TranslationOutput() {
   const { lastSuccess, presentation } = useTranslatorSession();
@@ -19,8 +18,6 @@ export function TranslationOutput() {
   const resultTarget = lastSuccess?.inputs.target ?? "";
   const resultLanguage = languageByCode(resultTarget);
   const resultLabel = resultLanguage?.name ?? resultTarget;
-  const transliteration = lastSuccess?.transliteration ?? null;
-  const hasTransliteration = transliteration !== null;
   const showPlaceholder = translated === "";
 
   return (
@@ -31,25 +28,15 @@ export function TranslationOutput() {
     >
       {translated !== "" && (
         <>
-          {hasTransliteration ? (
-            <div aria-label={`${resultLabel} translation`}>
-              <TransliteratedText
-                lines={transliteration.lines}
-                lang={resultLanguage?.code}
-                trailing={presentation.busy ? <BouncingDots /> : undefined}
-              />
-            </div>
-          ) : (
-            <p
-              dir="auto"
-              lang={resultLanguage?.code}
-              aria-label={`${resultLabel} translation`}
-              className="text-2xl leading-normal wrap-break-word whitespace-pre-wrap"
-            >
-              {translated}
-              {presentation.busy && <BouncingDots />}
-            </p>
-          )}
+          <p
+            dir="auto"
+            lang={resultLanguage?.code}
+            aria-label={`${resultLabel} translation`}
+            className="text-2xl leading-normal wrap-break-word whitespace-pre-wrap"
+          >
+            {translated}
+            {presentation.busy && <BouncingDots />}
+          </p>
           <div className="mt-3 flex justify-end">
             <Button
               type="button"
