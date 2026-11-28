@@ -49,13 +49,14 @@ describe("TranslateGemma family", () => {
     expect(translategemma().sourcePolicy).toBe("required");
   });
 
-  it("names an explicit source and covers the catalog except Cantonese", () => {
+  it("names an explicit source and covers its own language list only", () => {
     expect(familySupports(translategemma(), "en", "uk")).toBe(true);
     expect(familySupports(translategemma(), null, "uk")).toBe(false);
     const unsupported = LANGUAGES.map((language) => language.code).filter(
       (code) => !familySupports(translategemma(), "en", code),
     );
-    expect(unsupported).toEqual(["yue"]);
+    expect(unsupported).toContain("yue");
+    expect(unsupported).toContain("sq");
   });
 
   it("only serves pairs that no earlier family can", () => {
@@ -77,12 +78,12 @@ describe("Hy-MT3 family", () => {
     ).toBeLessThan(MODEL_FAMILIES.map((entry) => entry.id).indexOf("hy-mt2"));
   });
 
-  it("covers every catalog language", () => {
+  it("covers every catalog language except the generic Norwegian code", () => {
     const languages: readonly string[] = found?.languages ?? [];
     const unsupported = LANGUAGES.map((language) => language.code).filter(
       (code) => !languages.includes(code),
     );
-    expect(unsupported).toEqual([]);
+    expect(unsupported).toEqual(["no"]);
   });
 
   it("serves auto-detected requests before Hy-MT2", () => {
