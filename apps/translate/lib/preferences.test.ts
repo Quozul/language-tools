@@ -38,26 +38,6 @@ describe("parseTranslationPreferences", () => {
     expect(parsed.preset).toBe("turbo");
   });
 
-  it.each([
-    ["fast", "hy-mt3", "turbo"],
-    ["quality", "hy-mt3", "balanced"],
-    ["turbo", "hy-mt3", "quality"],
-  ] as const)("migrates legacy model %s to %s/%s", (legacy, family, preset) => {
-    const parsed = parseTranslationPreferences({ model: legacy });
-    expect(parsed.family).toBe(family);
-    expect(parsed.preset).toBe(preset);
-  });
-
-  it("prefers explicit family/preset over legacy model", () => {
-    const parsed = parseTranslationPreferences({
-      family: "milmmt",
-      preset: "quality",
-      model: "fast",
-    });
-    expect(parsed.family).toBe("milmmt");
-    expect(parsed.preset).toBe("quality");
-  });
-
   it("keeps an explicit source for auto-detecting families (request-time fallback)", () => {
     const parsed = parseTranslationPreferences({
       family: "hy-mt2",

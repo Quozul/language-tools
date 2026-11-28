@@ -35,18 +35,8 @@ interface StoredPreferences {
   family?: unknown;
   preset?: unknown;
   translation_usage?: unknown;
-  model?: unknown;
   debug_info?: unknown;
 }
-
-const LEGACY_MODELS: Record<
-  string,
-  { family: ModelFamilyId; preset: ModelPreset }
-> = {
-  fast: { family: "hy-mt3", preset: "turbo" },
-  quality: { family: "hy-mt3", preset: "balanced" },
-  turbo: { family: "hy-mt3", preset: "quality" },
-};
 
 function fallbackPreferences(): Preferences {
   return {
@@ -87,19 +77,6 @@ export function parseTranslationPreferences(value: unknown): Preferences {
     family = stored.family as ModelFamilyId;
     if (typeof stored.preset === "string" && isModelPreset(stored.preset)) {
       preset = stored.preset;
-    }
-  }
-  if (!family) {
-    const legacy =
-      typeof stored.model === "string"
-        ? LEGACY_MODELS[stored.model]
-        : undefined;
-    if (legacy) {
-      family = legacy.family;
-      preset = legacy.preset;
-      if (typeof stored.preset === "string" && isModelPreset(stored.preset)) {
-        preset = stored.preset;
-      }
     }
   }
 
